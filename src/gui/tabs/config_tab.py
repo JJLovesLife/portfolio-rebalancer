@@ -86,7 +86,7 @@ class ConfigurationTab:
         duration_frame.pack(side=tk.LEFT, padx=10)
 
         # Duration input and dropdown
-        self.duration_value = tk.StringVar(value="1")
+        self.duration_value = tk.StringVar(value="7")
         duration_entry = ttk.Entry(duration_frame, textvariable=self.duration_value, width=5)
         duration_entry.pack(side=tk.LEFT, padx=2, pady=2)
 

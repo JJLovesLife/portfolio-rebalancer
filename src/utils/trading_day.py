@@ -20,20 +20,20 @@ us_holidays = {
 
 def get_previous_trading_day(date: date, include_given_day: bool = False, us: bool = False) -> date:
 	trade_date = date - timedelta(days=1) if not include_given_day else date
-	year_holidays = (holidays if not us else us_holidays).get(trade_date.year, None)
-	if year_holidays is None:
-		raise ValueError(f"Year {trade_date.year} not provided in holidays, please add it to the holidays dictionary.")
 	while True:
+		year_holidays = (holidays if not us else us_holidays).get(trade_date.year, None)
+		if year_holidays is None:
+			raise ValueError(f"Year {trade_date.year} not provided in holidays, please add it to the holidays dictionary.")
 		if trade_date.weekday() < 5 and (trade_date.month, trade_date.day) not in year_holidays:
 			return trade_date
 		trade_date -= timedelta(days=1)
 
 def get_next_trading_day(date: date, include_given_day: bool = False, us: bool = False) -> date:
 	trade_date = date + timedelta(days=1) if not include_given_day else date
-	year_holidays = (holidays if not us else us_holidays).get(trade_date.year, None)
-	if year_holidays is None:
-		raise ValueError(f"Year {trade_date.year} not provided in holidays, please add it to the holidays dictionary.")
 	while True:
+		year_holidays = (holidays if not us else us_holidays).get(trade_date.year, None)
+		if year_holidays is None:
+			raise ValueError(f"Year {trade_date.year} not provided in holidays, please add it to the holidays dictionary.")
 		if trade_date.weekday() < 5 and (trade_date.month, trade_date.day) not in year_holidays:
 			return trade_date
 		trade_date += timedelta(days=1)

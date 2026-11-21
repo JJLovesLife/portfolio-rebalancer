@@ -8,6 +8,10 @@ class Calculator(ABC):
 
 	def __init__(self, portfolio: Portfolio):
 		self.portfolio = portfolio
+		# Optional. If set during calculate_adjustments, an estimate of net cash
+		# flow over the period that is not part of the returned adjustments.
+		# None means no estimate is available.
+		self.estimated_net_cash_flow: Decimal | None = None
 
 	@abstractmethod
 	def calculate_adjustments(self, duration) -> dict[str, (Decimal, Decimal)]:

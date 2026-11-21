@@ -27,7 +27,7 @@ class Portfolio:
 	def get_holding(self, symbol: str) -> Holding | None:
 		return self.holdings_map.get(symbol, None)
 
-	def update_holdings(self, new_shares: dict[str, Decimal | int]) -> bool:
+	def update_holdings(self, new_shares: dict[str, Decimal | float]) -> bool:
 		"""Update holdings based on the changes provided."""
 		for i, holding in enumerate(self.holdings):
 			if holding.symbol in new_shares:

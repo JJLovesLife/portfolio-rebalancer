@@ -8,3 +8,5 @@ market_data.json
 /src/market_data/fetcher_*.py
 /src/rebalancer/calculator.*.py
 /.history/
+/reports/
+/User Data/

@@ -1,3 +1,4 @@
+from pathlib import Path
 from playwright.sync_api import sync_playwright
 import atexit
 
@@ -24,8 +25,14 @@ def playwright_exit_handler():
 def get_playwright_page():
 	global _playwright, _browser, _page
 	if _page is None:
+		user_data_dir = Path(__file__).parent.parent.parent / "User Data"
+		user_data_dir.mkdir(exist_ok=True)
 		_playwright = sync_playwright().start()
-		_browser = _playwright.chromium.launch(channel='chromium')
+		_browser = _playwright.chromium.launch_persistent_context(
+			user_data_dir,
+			channel='chromium',
+			headless=False,
+			devtools=False)
 		_page = _browser.new_page()
 		atexit.register(playwright_exit_handler)
 	return _page

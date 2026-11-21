@@ -159,11 +159,14 @@ class Market:
             yield symbol, self.get_symbol(symbol)
 
     def get_price(self, symbol: str) -> Decimal:
-        value = self.get_symbol(symbol)['value']
-        if self.market_price_mode and isinstance(market_fetcher[symbol], MarketPriceFetcher):
+        symbol_data = self.get_symbol(symbol)
+        value = symbol_data['value']
+        fetcher = market_fetcher.get(symbol)
+        if self.market_price_mode:
             try:
-                market_value = market_fetcher[symbol].fetch_current_market_price(self.logger)
-                value = market_value if market_value is not None else value
+                if isinstance(fetcher, MarketPriceFetcher):
+                    market_value = fetcher.fetch_current_market_price(self.logger)
+                    value = market_value if market_value is not None else value
             except Exception as e:
                 self.logger.error(f"Failed to fetch market price for {symbol}: {e}")
         if isinstance(value, Decimal) or isinstance(value, int):
@@ -171,10 +174,14 @@ class Market:
         for currency, info in self.data['exchange_rate'].items():
             if value.startswith(info['symbol']):
                 value = Decimal(value[len(info['symbol']):])
-                expired_time = datetime.strptime(info['update_at'], '%Y-%m-%d') + timedelta(days=1, hours=15)
-                if expired_time < datetime.now():
-                    info['rate'] = self.FX.get_exchange_rate(currency)
-                    info['update_at'] = (datetime.now() + timedelta(hours=-15)).strftime('%Y-%m-%d')
-                    self.update_market_data()
-                return value * info['rate']
-        raise ValueError(f"Unsupported currency: {currency}")
+                return value * self.get_exchange_rate(currency)
+        raise ValueError(f"Unsupported currency value: {value}")
+
+    def get_exchange_rate(self, currency: str) -> Decimal:
+        info = self.data['exchange_rate'][currency]
+        expired_time = datetime.strptime(info['update_at'], '%Y-%m-%d') + timedelta(days=1, hours=15)
+        if expired_time < datetime.now():
+            info['rate'] = self.FX.get_exchange_rate(currency)
+            info['update_at'] = (datetime.now() + timedelta(hours=-15)).strftime('%Y-%m-%d')
+            self.update_market_data()
+        return info['rate']
