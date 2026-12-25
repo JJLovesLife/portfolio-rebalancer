@@ -26,6 +26,6 @@ def get_playwright_page():
 	if _page is None:
 		_playwright = sync_playwright().start()
 		_browser = _playwright.chromium.launch(channel='chromium')
-		_page = _browser.new_page()
+		_page = _browser.pages[0] if _browser.pages else _browser.new_page()
 		atexit.register(playwright_exit_handler)
 	return _page
