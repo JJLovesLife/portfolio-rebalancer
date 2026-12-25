@@ -33,6 +33,6 @@ def get_playwright_page():
 			channel='chromium',
 			headless=False,
 			devtools=False)
-		_page = _browser.new_page()
+		_page = _browser.pages[0] if _browser.pages else _browser.new_page()
 		atexit.register(playwright_exit_handler)
 	return _page
